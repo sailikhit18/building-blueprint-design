@@ -1,0 +1,10 @@
+{
+  "name": "blueprint-designer",
+  "private": true,
+  "type": "module",
+  "description": "Static site plus one optional serverless function (api/ai.js) for Qwen.",
+  "scripts": {
+    "start": "node serve.mjs",
+    "test": "node tests/run-ai-tests.cjs"
+  }
+}

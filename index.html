@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3eb">
+  <meta name="theme-color" content="#f7f3eb"><link rel="icon" href="css/plan.svg"><meta name="description" content="Design, customise and check home floor plans in your browser.">
   <title>Blueprint Designer — Design smarter, build better</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  
+  
   <link rel="stylesheet" href="css/styles.css">
-  <script defer src="js/app.js"></script>
+  <script defer src="js/config.js"></script><script defer src="js/backend.js"></script><script defer src="js/app.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="index.html"><span class="brand-mark">B</span><span>blueprint<span class="brand-light">designer</span></span></a>
-    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM12 3v8m0 5v5M3 11h9m5 0h4m-9 0a5 5 0 0 1 5 5h-5"/></svg></span><span>blueprint<span class="brand-light">designer</span></span></a>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav class="main-nav">
       <a class="active" href="index.html">Home</a><a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="#templates">Templates</a><a href="#about">About us</a>
     </nav>
-    <div class="header-actions"><a class="btn btn-quiet" href="login.html">Log in</a><a class="btn btn-dark btn-sm" href="signup.html">Get started <span>↗</span></a></div>
+    <div class="header-actions"><a class="btn btn-quiet" href="login.html" data-guest-only>Log in</a><a class="btn btn-dark btn-sm" href="signup.html" data-guest-only>Get started <span aria-hidden="true">↗</span></a><a class="btn btn-dark btn-sm" href="dashboard.html">My workspace <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main>
@@ -27,14 +27,14 @@
         <div class="eyebrow"><span class="eyebrow-dot"></span> A better way to plan home</div>
         <h1>Design your dream home, <span class="serif-accent">the smarter way.</span></h1>
         <p class="hero-lede">Create, customize and validate your home floor plans with intelligent design assistance. Your ideas, thoughtfully brought to life.</p>
-        <div class="hero-actions"><a class="btn btn-dark" href="requirements.html">Start designing <span>↗</span></a><a class="btn btn-outline" href="#templates"><span class="play-icon">⌕</span> Explore templates</a></div>
-        <div class="hero-proof"><div class="avatar-stack"><span>AM</span><span>SK</span><span>JR</span></div><div><strong>Made for your next chapter</strong><small>Thoughtful plans start here</small></div></div>
+        <div class="hero-actions"><a class="btn btn-dark" href="requirements.html">Start designing <span>↗</span></a><a class="btn btn-outline" href="#templates"><span class="play-icon" aria-hidden="true">⌕</span> Explore templates</a></div><p class="hero-free-note"><span aria-hidden="true">✓</span> Free to try · No sign-up needed</p>
+        <div class="hero-proof"><img src="css/plan.svg" width="32" height="32" alt=""><div><strong>Made for your next chapter</strong><small>Thoughtful plans start here</small></div></div>
       </div>
-      <div class="hero-art" aria-label="Illustrated home floor plan">
+      <div class="hero-art" role="group" aria-label="Interactive floor plan demo">
         <div class="art-wash"></div><div class="art-label"><span class="status-pulse"></span> YOUR SPACE, REIMAGINED</div>
         <div class="plan-paper">
-          <div class="plan-topline"><span>THE GARDEN HOUSE</span><span>01 — 04</span></div>
-          <div class="mini-plan">
+          <div class="plan-topline"><span>THE GARDEN HOUSE</span><span class="demo-status" data-demo-status aria-live="polite"><i data-demo-icon aria-hidden="true">✳</i><span data-demo-text>Try it – drag a room</span></span></div>
+          <div class="mini-plan" data-demo-plan>
             <div class="plan-room room-living"><span>Living room</span><small>18' × 14'</small><i>⌂</i></div>
             <div class="plan-room room-kitchen"><span>Kitchen</span><small>10' × 9'</small><i>◌</i></div>
             <div class="plan-room room-bed"><span>Bedroom</span><small>13' × 12'</small><i>▤</i></div>
@@ -42,10 +42,8 @@
             <div class="plan-room room-patio"><span>Patio</span><i>✳</i></div>
             <div class="plan-door door-one"></div><div class="plan-door door-two"></div>
           </div>
-          <div class="plan-caption"><span>GROUND FLOOR</span><span>1,248 SQ FT</span></div>
+          <div class="plan-caption"><span>PLOT AREA · <span data-demo-area>1,248</span> SQ FT</span><span class="demo-actions"><button type="button" class="demo-reset" data-demo-reset hidden>Reset</button><button type="button" class="demo-open" data-demo-open>Open in editor <span aria-hidden="true">↗</span></button></span></div>
         </div>
-        <div class="float-card validation-float"><span class="float-icon green">✓</span><span><b>Smart validation</b><small>Your plan checks out</small></span><i>↗</i></div>
-        <div class="float-card edit-float"><span class="float-icon lilac">✳</span><span><b>Made to fit you</b><small>Every detail, your way</small></span></div>
         <div class="art-sparkle sparkle-one">✳</div><div class="art-sparkle sparkle-two">✦</div>
       </div>
     </section>
@@ -84,6 +82,6 @@
 
     <section id="about" class="cta-section section-wrap"><div class="cta-leaf leaf-one">✳</div><div class="eyebrow">Your dream home starts on paper</div><h2>Ready to make room<br>for <span class="serif-accent">what matters?</span></h2><p>Bring your ideas. We’ll bring a smarter way to shape them.</p><a href="requirements.html" class="btn btn-dark">Start your first design <span>↗</span></a><div class="cta-stamp">MADE FOR<br>REAL LIFE <span>✳</span></div></section>
   </main>
-  <footer class="site-footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark">B</span><span>blueprint<span class="brand-light">designer</span></span></a><span class="footer-copy">Thoughtful homes start with thoughtful plans.</span><div class="footer-links"><a href="#features">Features</a><a href="#templates">Templates</a><a href="login.html">Log in</a><a href="signup.html">Get started</a></div><span class="copyright">© 2025 Blueprint Designer</span></footer>
+  <footer class="site-footer section-wrap"><a class="brand" href="index.html"><span class="brand-mark"><img src="css/plan.svg" width="24" height="24" alt=""></span><span>blueprint<span class="brand-light">designer</span></span></a><span class="footer-copy">Thoughtful homes start with thoughtful plans.</span><div class="footer-links"><a href="#features">Features</a><a href="#templates">Templates</a><a href="login.html">Log in</a><a href="signup.html">Get started</a></div><span class="copyright">© <span data-year>2026</span> Blueprint Designer</span></footer>
 </body>
 </html>

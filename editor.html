@@ -1,12 +1,120 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f3eb"><title>Floor plan editor — Blueprint Designer</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/styles.css"><script defer src="js/app.js"></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f3eb"><link rel="icon" href="css/plan.svg"><meta name="description" content="Design, customise and check home floor plans in your browser."><title>Floor plan editor — Blueprint Designer</title><link rel="stylesheet" href="css/styles.css"><script defer src="js/config.js"></script><script defer src="js/backend.js"></script><script defer src="js/app.js"></script><script defer src="js/catalog.js"></script><script defer src="js/plan-core.js"></script><script defer src="js/ai.js"></script><script defer src="js/view3d.js"></script><script defer src="js/plan-files.js"></script><script defer src="js/editor.js"></script></head>
 <body class="editor-page">
-<header class="editor-header"><a class="brand" href="dashboard.html"><span class="brand-mark">B</span><span>blueprint<span class="brand-light">designer</span></span></a><div class="editor-project-name"><span>MY PROJECT</span><strong data-project-title>The Garden House</strong><button class="tiny-edit" data-edit-title aria-label="Rename project">✎</button></div><div class="save-state"><span class="save-dot"></span><span data-save-state>All changes saved</span></div><div class="editor-tools"><button class="tool-button" data-undo title="Undo">↶ <span>Undo</span></button><button class="tool-button" data-redo title="Redo">↷ <span>Redo</span></button><span class="tool-divider"></span><button class="tool-button" data-delete-room title="Delete selected room">⌫ <span>Delete</span></button><button class="btn btn-dark btn-sm" data-validate>✓ Validate plan</button></div><button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button></header>
+<header class="editor-header">
+  <a class="brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM12 3v8m0 5v5M3 11h9m5 0h4m-9 0a5 5 0 0 1 5 5h-5"/></svg></span><span>blueprint<span class="brand-light">designer</span></span></a>
+  <div class="editor-project-name"><span>MY PROJECT</span><strong data-project-title>My project</strong><button type="button" class="tiny-edit" data-edit-title aria-label="Rename project">✎</button></div>
+  <div class="save-state"><span class="save-dot"></span><span data-save-state>All changes saved</span></div>
+  <div class="editor-tools">
+    <button type="button" class="tool-button" data-undo title="Undo (Ctrl+Z)">↶ <span>Undo</span></button>
+    <button type="button" class="tool-button" data-redo title="Redo (Ctrl+Y)">↷ <span>Redo</span></button>
+    <span class="tool-divider"></span>
+    <button type="button" class="tool-button" data-delete-selection title="Delete selection">⌫ <span>Delete</span></button>
+    <button type="button" class="tool-button ai-tool" data-open-ai title="AI architect">✨ <span>AI architect</span></button>
+    <button type="button" class="btn btn-dark btn-sm" data-validate>✓ Validate plan</button>
+  </div>
+</header>
 <main class="editor-layout">
-<aside class="editor-sidebar palette-sidebar"><div class="sidebar-title"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Room palette</h2></div><button class="sidebar-collapse" aria-label="Collapse palette">‹</button></div><p class="sidebar-subtitle">Click a room to add it to your plan.</p><div class="palette-list">
-<button class="palette-item" data-add-room="Bedroom"><span class="palette-icon palette-bedroom">▤</span><span><b>Bedroom</b><small>Rest & recharge</small></span><i>＋</i></button><button class="palette-item" data-add-room="Kitchen"><span class="palette-icon palette-kitchen">◌</span><span><b>Kitchen</b><small>Gather & make</small></span><i>＋</i></button><button class="palette-item" data-add-room="Living room"><span class="palette-icon palette-living">⌂</span><span><b>Living room</b><small>Relax together</small></span><i>＋</i></button><button class="palette-item" data-add-room="Bathroom"><span class="palette-icon palette-bath">◍</span><span><b>Bathroom</b><small>A moment to yourself</small></span><i>＋</i></button><button class="palette-item" data-add-room="Balcony"><span class="palette-icon palette-balcony">▱</span><span><b>Balcony</b><small>Step outside</small></span><i>＋</i></button><button class="palette-item" data-add-room="Parking"><span class="palette-icon palette-parking">⌑</span><span><b>Parking</b><small>Space for your car</small></span><i>＋</i></button></div><div class="palette-help"><span>✳</span><p><b>Pro tip</b><br>Drag rooms around the grid to find a layout that flows.</p></div></aside>
-<section class="canvas-section"><div class="canvas-toolbar"><div><span class="canvas-label">FLOOR PLAN</span><span class="canvas-scale"> · 1 grid = 2 ft</span></div><div class="canvas-controls"><button data-zoom-out aria-label="Zoom out">−</button><span data-zoom-label>100%</span><button data-zoom-in aria-label="Zoom in">＋</button><span class="tool-divider"></span><button data-toggle-grid title="Toggle grid">▦</button><button data-doors title="Add or remove a door">⌑ Doors</button><button data-save>Save</button></div></div><div class="canvas-viewport"><div class="floorplan-canvas" id="floorplan-canvas" aria-label="Interactive floor plan grid"><div class="plot-outline"></div><div class="plot-dimension dimension-width"><span data-plot-width>40</span> ft</div><div class="plot-dimension dimension-length"><span data-plot-length>60</span> ft</div><div class="canvas-room room-living-block" data-room-id="living" data-room-name="Living room" style="--x:1;--y:1;--w:8;--h:6"><span class="room-name">Living room</span><span class="room-size">16' × 12'</span><span class="room-grip">⠿</span><span class="room-door" aria-label="Door"></span></div><div class="canvas-room room-kitchen-block" data-room-id="kitchen" data-room-name="Kitchen" style="--x:9;--y:1;--w:5;--h:4"><span class="room-name">Kitchen</span><span class="room-size">10' × 8'</span><span class="room-grip">⠿</span></div><div class="canvas-room room-bedroom-block" data-room-id="bedroom-1" data-room-name="Bedroom" style="--x:1;--y:7;--w:7;--h:6"><span class="room-name">Bedroom</span><span class="room-size">14' × 12'</span><span class="room-grip">⠿</span><span class="room-door"></span></div><div class="canvas-room room-bathroom-block" data-room-id="bathroom-1" data-room-name="Bathroom" style="--x:9;--y:6;--w:4;--h:4"><span class="room-name">Bathroom</span><span class="room-size">8' × 8'</span><span class="room-grip">⠿</span><span class="room-door"></span></div></div><div class="canvas-empty-hint" hidden>Click a room in the palette to add it to your plan.</div></div><div class="canvas-footer"><span><span class="green-dot"></span> Autosave is on</span><span data-canvas-room-count>4 rooms</span><span>Drag rooms to move · Select to edit</span></div></section>
-<aside class="editor-sidebar inspector-sidebar"><div class="inspector-tabs"><button class="inspector-tab active" data-tab="properties">Properties</button><button class="inspector-tab" data-tab="validation">Validation <span class="tab-badge" data-issue-count>2</span></button></div><section class="inspector-content" data-inspector="properties"><div class="inspector-heading"><div><span class="eyebrow">SELECTED ROOM</span><h2 data-selected-title>Living room</h2></div><button class="icon-button" data-delete-room aria-label="Delete selected room">⌫</button></div><div class="property-fields"><label>Room name<input type="text" data-property="name" value="Living room"></label><div class="property-row"><label>Width <div class="unit-input"><input type="number" data-property="width" min="4" max="40" value="16"><span>ft</span></div></label><label>Length <div class="unit-input"><input type="number" data-property="height" min="4" max="40" value="12"><span>ft</span></div></label></div><div class="area-readout"><span>Room area</span><strong data-room-area>192 sq ft</strong></div><button class="door-toggle" data-room-door><span>⌑</span><span><b>Doorway</b><small data-door-state>Door included</small></span><span class="door-switch on"></span></button></div><div class="inspector-divider"></div><div class="validation-widget"><div class="widget-heading"><div><span class="eyebrow">SMART CHECK-IN</span><h3>Design validation</h3></div><span class="validation-score" data-validation-score>4/6</span></div><p data-validation-summary>A few little things to look at. You’re close.</p><div class="rule-mini-list" data-rule-mini-list></div><button class="text-link" data-open-validation>See all design checks <span>↗</span></button></div></section>
-<section class="inspector-content validation-content" data-inspector="validation" hidden><div class="inspector-heading"><div><span class="eyebrow">A HELPFUL SECOND LOOK</span><h2>Design checks</h2></div><span class="validation-score" data-validation-score>4/6</span></div><p class="validation-intro">Simple checks to help your layout work a little harder for you.</p><div class="validation-rules" data-validation-rules></div><div class="safety-note"><span>✳</span><p>This is early design guidance, not a substitute for local codes or professional review.</p></div></section></aside>
-</main><dialog class="rename-dialog" data-rename-dialog><form method="dialog" data-rename-form><span class="eyebrow">YOUR PROJECT</span><h2>Give it a name</h2><p>A name that feels like home.</p><input type="text" name="projectName" maxlength="60" required aria-label="Project name"><div><button class="btn btn-outline" value="cancel">Cancel</button><button class="btn btn-dark" value="save">Save name</button></div></form></dialog><div class="toast" role="status" aria-live="polite"></div></body></html>
+  <aside class="editor-sidebar palette-sidebar">
+    <div class="sidebar-title"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Add to your plan</h2></div><button type="button" class="sidebar-collapse" aria-label="Collapse palette" aria-expanded="true">‹</button></div>
+    <div class="palette-tabs" role="tablist">
+      <button type="button" role="tab" class="palette-tab active" data-palette-tab="rooms" aria-selected="true">Rooms &amp; Structure</button>
+      <button type="button" role="tab" class="palette-tab" data-palette-tab="furniture" aria-selected="false">Furniture &amp; Fixtures</button>
+      <button type="button" role="tab" class="palette-tab" data-palette-tab="checks" aria-selected="false">Second Opinion</button>
+    </div>
+    <div class="palette-panel" data-palette-panel="rooms"><p class="sidebar-subtitle">Pick a room type, then a style.</p><div class="palette-list" data-room-palette></div><div class="palette-group"><span class="field-label">Doors, windows &amp; openings</span><p class="sidebar-subtitle">Drag onto a wall, or choose a tool and click a wall.</p><div class="action-row" data-opening-palette></div></div></div>
+    <div class="palette-panel" data-palette-panel="furniture" hidden><p class="sidebar-subtitle">Select a room first – furniture is added inside it. Click a room once to select it, again on a piece of furniture to move that piece.</p><label class="check-inline"><input type="checkbox" data-clearance> Show 3 ft clearances</label><div class="palette-list" data-furniture-palette></div></div>
+    <div class="palette-panel" data-palette-panel="checks" hidden><p class="sidebar-subtitle" data-review-summary>Add rooms to start checking.</p><p class="sidebar-subtitle">Select a flagged room from the results to inspect it on the plan.</p></div>
+    <div class="palette-help"><span>✳</span><p><b>Pro tip</b><br>Drag the edges of a selected room to resize it – the cells and area show live. Drag a door or window along its wall to move it. Walls, splits and merges are in the Selection tab.</p></div>
+  </aside>
+
+  <section class="canvas-section">
+    <div class="canvas-toolbar">
+      <div><span class="canvas-label">FLOOR PLAN</span><span class="canvas-scale"></span></div>
+      <div class="canvas-controls">
+        <button type="button" data-zoom-out aria-label="Zoom out">−</button><span data-zoom-label>100%</span><button type="button" data-zoom-in aria-label="Zoom in">＋</button>
+        <span class="tool-divider"></span>
+        <button type="button" data-toggle-grid title="Toggle grid" aria-label="Toggle grid" aria-pressed="true">▦</button>
+        <button type="button" data-toggle-furniture title="Show or hide furniture" aria-pressed="true">⌂ Furniture</button>
+        <button type="button" data-open-3d title="3D view">◩ 3D view</button>
+        <button type="button" data-save>Save</button>
+      </div>
+    </div>
+    <div class="canvas-options"><label>Snap <select data-snap><option value="0.5">0.5 ft</option><option value="1">1 ft</option></select></label><label><input type="checkbox" data-magnet checked> Wall snap</label><label><input type="checkbox" data-dimensions checked> Dimensions</label><label>View <select data-plan-view><option value="color">Presentation</option><option value="blueprint">Blueprint</option></select></label><button type="button" data-pan aria-pressed="false">Pan</button><label><span class="sr-only">Download format</span><select data-download><option value="">Download…</option><option>JSON</option><option>PNG</option><option>PDF</option></select></label></div>
+    <div class="canvas-viewport">
+      <div class="plot-wrap" data-plot-wrap>
+        <div class="compass" aria-hidden="true"><span>N</span>↑</div>
+        <div class="floorplan-canvas" id="floorplan-canvas" aria-label="Interactive floor plan">
+          <div class="setback-layer" data-setback-layer></div>
+          <div class="plot-dimension dimension-width"><span data-plot-width>40</span> ft</div>
+          <div class="plot-dimension dimension-length"><span data-plot-length>60</span> ft</div>
+          <div class="rooms-layer" data-rooms-layer></div>
+          <div class="openings-layer" data-openings-layer ></div>
+          <div class="furniture-layer" data-furniture-layer></div>
+          <div class="guides-layer" data-guides-layer aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="canvas-empty-hint" hidden>Add a room from the palette – or ask the ✨ AI architect to design the whole home for you.</div>
+    </div>
+    <div class="canvas-footer"><span><span class="green-dot"></span> Autosave is on</span><span data-canvas-room-count>0 rooms</span><span>Drag to move · Drag doors along walls · Shift-click to multi-select · Arrows nudge · Delete removes</span></div>
+  </section>
+
+  <aside class="editor-sidebar inspector-sidebar">
+    <div class="inspector-tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" class="inspector-tab active" data-tab="room">Selection</button>
+      <button type="button" role="tab" aria-selected="false" class="inspector-tab" data-tab="checks">Second Opinion <span class="tab-badge" data-issue-count hidden>0</span></button>
+      <button type="button" role="tab" aria-selected="false" class="inspector-tab" data-tab="plot">Plot</button>
+      <button type="button" role="tab" aria-selected="false" class="inspector-tab" data-tab="ai">✨ AI</button>
+    </div>
+    <section class="inspector-content" data-inspector="room"></section>
+    <section class="inspector-content" data-inspector="checks" hidden></section>
+    <section class="inspector-content" data-inspector="plot" hidden></section>
+    <section class="inspector-content ai-panel" data-inspector="ai" hidden>
+      <div class="inspector-heading"><div><span class="eyebrow">YOUR AI ARCHITECT</span><h2>Design it for me</h2></div><span class="ai-source" data-ai-source>Built-in AI</span></div>
+      <p class="ai-intro">Describe the home you want. I’ll draw three different layouts – then keep chatting to change anything.</p>
+      <form class="ai-brief" data-ai-brief>
+        <label class="sr-only" for="ai-brief-text">Describe your home</label>
+        <textarea id="ai-brief-text" name="brief" rows="4" maxlength="600" placeholder="e.g. 40×60 ft plot, 3 bedrooms, 2 bathrooms with an en-suite, open-plan kitchen with an island, home office, double garage and a patio"></textarea>
+        <button type="submit" class="btn btn-dark btn-full">✨ Generate 3 layouts</button>
+      </form>
+      <div class="ai-divider"><span>or edit by chatting</span></div>
+      <div class="chat-log" data-chat-log aria-live="polite"></div>
+      <div class="chat-chips" data-chat-chips></div>
+      <form class="chat-form" data-chat-form>
+        <label class="sr-only" for="chat-input">Tell the AI what to change</label>
+        <input id="chat-input" name="message" autocomplete="off" maxlength="300" placeholder="e.g. make the kitchen bigger">
+        <button type="submit" class="btn btn-dark btn-sm" aria-label="Send">↑</button>
+      </form>
+    </section>
+  </aside>
+</main>
+
+<dialog class="rename-dialog" data-rename-dialog><form method="dialog" data-rename-form><span class="eyebrow">YOUR PROJECT</span><h2>Give it a name</h2><p>A name that feels like home.</p><input type="text" name="projectName" maxlength="60" required aria-label="Project name"><div><button class="btn btn-outline" value="cancel" formnovalidate>Cancel</button><button class="btn btn-dark" value="save">Save name</button></div></form></dialog>
+
+<dialog class="big-dialog options-dialog" data-options-dialog aria-labelledby="options-title">
+  <div class="big-dialog-head"><div><span class="eyebrow">YOUR AI ARCHITECT</span><h2 id="options-title">Three ways to lay out your home</h2><p data-options-understood></p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">✕</button></div>
+  <div class="options-grid" data-options-grid></div>
+  <p class="dialog-foot">Each layout is an AI suggestion. The plan engine checks it against the six design checks before you choose. You can change anything afterwards, and Undo brings your old plan back.</p>
+</dialog>
+
+<dialog class="big-dialog view3d-dialog" data-3d-dialog aria-labelledby="view3d-title">
+  <div class="big-dialog-head"><div><span class="eyebrow">SEE IT IN 3D</span><h2 id="view3d-title">Your home in 3D</h2><p>Drag to orbit · scroll to zoom</p></div><button type="button" class="icon-button" data-close-dialog aria-label="Close">✕</button></div>
+  <div class="view3d-body">
+    <canvas data-3d-canvas width="900" height="560" aria-label="3D view of the floor plan"></canvas>
+    <div class="view3d-controls">
+      <button type="button" class="btn btn-outline btn-sm" data-3d-rotate="-45">⟲ Rotate</button>
+      <button type="button" class="btn btn-outline btn-sm" data-3d-rotate="45">⟳ Rotate</button>
+      <label class="check-inline"><input type="checkbox" data-3d-cutaway checked> Cutaway walls</label>
+      <label class="check-inline"><input type="checkbox" data-3d-furniture checked> Furniture</label>
+      <span class="view3d-spacer"></span>
+      <label class="style-pick">Interior style <select data-render-style><option>Scandinavian</option><option>Modern minimal</option><option>Industrial</option><option>Warm traditional</option><option>Japandi</option></select></label>
+      <label class="style-pick">Room <select data-render-room></select></label>
+      <button type="button" class="btn btn-dark btn-sm" data-render>✨ AI style render</button>
+    </div>
+    <div class="render-result" data-render-result hidden></div>
+  </div>
+</dialog>
+<div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
